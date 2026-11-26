@@ -21,7 +21,16 @@ pub fn app_info() -> AppStatus {
 
 /// Tauri builder for the desktop shell — safe to compile under `cargo test` (no `dist/`).
 pub fn build_app() -> tauri::Builder<tauri::Wry> {
-    tauri::Builder::default().invoke_handler(tauri::generate_handler![commands::app_status])
+    tauri::Builder::default()
+        .manage(commands::AppState::new(commands::default_data_dir()))
+        .invoke_handler(tauri::generate_handler![
+            commands::app_status,
+            commands::vault_status,
+            commands::list_profiles,
+            commands::create_vault,
+            commands::open_vault,
+            commands::lock_vault
+        ])
 }
 
 #[cfg(test)]

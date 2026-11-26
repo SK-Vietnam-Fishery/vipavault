@@ -1,4 +1,4 @@
-<!-- AUTO_START | hash: deb00c57 | built: 2026-11-26T08:43 -->
+<!-- AUTO_START | hash: deb00c57 | built: 2026-11-26T08:52 -->
 # Context: `src-tauri`
 
 > **[auto-generated — không sửa tay phần này]**  

@@ -1,4 +1,4 @@
-<!-- AUTO_START | hash: 58d5bb6b | built: 2026-11-26T08:43 -->
+<!-- AUTO_START | hash: 58d5bb6b | built: 2026-11-26T08:52 -->
 # Context: `src-tauri/src/vault`
 
 > **[auto-generated — không sửa tay phần này]**  

@@ -45,3 +45,16 @@ Milestone:  V1
 Decision:   [human fill in]
 
 ---
+
+## 2026-11-26T08:53 | staleness | src-tauri_src_commands
+Status:     OPEN
+Tension:    `[auto]` thay đổi nhưng `[manual]` chưa review
+Context:    Hash mismatch trong `.context/src-tauri_src_commands.md` — `312c4fa3` → `5f5357a7` (built: 2026-11-26T08:43)
+Proposal:   Review `[manual]` Design Decisions và Invariants của module `src-tauri_src_commands`, confirm hoặc update nếu cần, rebuild để clear warning
+Constraint: `[manual]` có thể outdated so với code thực tế
+Severity:   low
+Tags:       staleness, src-tauri_src_commands
+Milestone:  V1
+Decision:   [human fill in]
+
+---
