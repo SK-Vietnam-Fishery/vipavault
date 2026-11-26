@@ -78,6 +78,16 @@ pub fn open_vault(
 }
 
 #[tauri::command]
+pub fn dashboard_summary(state: State<'_, AppState>) -> Result<crate::vault::Dashboard, ApiError> {
+    let settings = settings::load(&state.settings_path);
+    let include_admin = settings.machine_role == settings::MachineRole::Admin;
+    let session = state.session.lock().map_err(|_| ApiError {
+        code: "lock_poisoned",
+    })?;
+    session.dashboard(include_admin)
+}
+
+#[tauri::command]
 pub fn lock_vault(state: State<'_, AppState>) -> Result<(), ApiError> {
     let mut session = state.session.lock().map_err(|_| ApiError {
         code: "lock_poisoned",
@@ -120,5 +130,14 @@ mod tests {
         let error = create_vault_in(&state, "Vipa".into(), "secret".into()).unwrap_err();
         assert_eq!(error.code, "viewer_readonly");
         assert!(!format!("{error:?}").contains("secret"));
+    }
+
+    #[test]
+    fn dashboard_requires_an_open_vault() {
+        let dir = std::env::temp_dir().join(format!("vipavault-dash-lock-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let state = AppState::new(&dir);
+        let session = state.session.lock().unwrap();
+        assert_eq!(session.dashboard(false).unwrap_err().code, "locked");
     }
 }

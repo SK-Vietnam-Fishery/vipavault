@@ -10,6 +10,7 @@ fn main() {
                 "lock_vault",
                 "get_app_settings",
                 "set_operator_email",
+                "dashboard_summary",
             ]),
         ),
     )

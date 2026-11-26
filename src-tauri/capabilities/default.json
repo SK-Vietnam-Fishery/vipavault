@@ -19,6 +19,7 @@
     "allow-open-vault",
     "allow-lock-vault",
     "allow-get-app-settings",
-    "allow-set-operator-email"
+    "allow-set-operator-email",
+    "allow-dashboard-summary"
   ]
 }

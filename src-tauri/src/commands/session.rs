@@ -74,6 +74,17 @@ impl VaultSession {
         result
     }
 
+    pub fn dashboard(&self, include_admin: bool) -> Result<crate::vault::Dashboard, ApiError> {
+        let Some(open) = &self.open else {
+            return Err(ApiError { code: "locked" });
+        };
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|duration| duration.as_secs() as i64)
+            .unwrap_or(0);
+        crate::vault::summary(open.connection()?, now, include_admin).map_err(ApiError::from)
+    }
+
     pub fn lock(&mut self) -> Result<(), ApiError> {
         if let Some(open) = self.open.take() {
             open.lock().map_err(ApiError::from)?;
