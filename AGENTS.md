@@ -59,6 +59,10 @@ Nếu `.context/modules/<module>.md` chưa tồn tại → đọc `GLOBAL.md` + 
 
 `TENSIONS_HISTORY.md` và `planning/` — chỉ đọc khi audit hoặc human yêu cầu.
 
+### Rust convention
+
+Luật format, lỗi, layout, zeroize, routing, và test Rust nằm ở `.context/CONVENTION.md`. Đọc mục task trỏ tới, không chép convention vào file này. `AGENTS.md` vẫn thắng khi nói về an ninh sản phẩm và tension.
+
 ### context-gen — AST layer
 
 `context-gen` sinh `.context/generated/<path>.md` từ AST:

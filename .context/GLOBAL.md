@@ -62,6 +62,10 @@ Bắt đầu từ `.context/README.md` nếu folder trông rối.
 - Path: `.context/generated/<path_with_underscores>.md`
 - Refresh: `context-gen build . --quiet`
 
+### Rust convention
+
+- `.context/CONVENTION.md` — format, errors, zeroize, provider routing, tests. `AGENTS.md` chỉ trỏ tới file này.
+
 ### Decisions & planning
 
 - `.context/decisions/` — approved decision records

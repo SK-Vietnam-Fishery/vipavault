@@ -15,6 +15,7 @@
 | `TENSIONS_OPEN.md` | Tensions chưa resolve |
 | `TENSIONS_ACTIVE.md` | Quyết định đã chốt, còn hiệu lực |
 | `TENSIONS_HISTORY.md` | Archive — không load mặc định |
+| `CONVENTION.md` | Luật Rust/Tauri (MUST / SHOULD / NEVER) — đọc theo mục task |
 
 Không move các file governance này trừ khi cập nhật protocol trong `AGENTS.md`.
 
