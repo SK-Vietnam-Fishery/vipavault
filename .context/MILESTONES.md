@@ -1,7 +1,7 @@
 # Milestones — VipaVault
 
 Current: V1
-Active Execution: 0.2.0 — Data Model & Migrations
+Active Execution: 0.3.0 — App Shell & Roles
 
 **Version ID convention:** bootstrap `0.1.0`–`0.1.1`; mọi milestone sau đó `0.N.0` tăng dần (`0.2.0` … `0.11.0`). Không dùng `0.1.4` kiểu patch lẫn minor.
 
@@ -105,8 +105,8 @@ Auth UX source of truth: questionnaire §Auth — update `docs/vipavault-spec.md
 |---|---|---|---|---|---|
 | 1 | 0.1.0 | Project Foundation | Foundation slice | Tauri/Rust/React/test/context baseline works | done |
 | 2 | 0.1.1 | Vault Core | Security-led backend slice | Create/open/lock `.hvault` safely | done |
-| 3 | 0.2.0 | Data Model & Migrations | Schema-led slice | V1 schema and migrations match spec | current |
-| 4 | 0.3.0 | App Shell & Roles | UX workflow slice | Admin/viewer shell with enforced role gates | planned |
+| 3 | 0.2.0 | Data Model & Migrations | Schema-led slice | V1 schema and migrations match spec | done |
+| 4 | 0.3.0 | App Shell & Roles | UX workflow slice | Admin/viewer shell with enforced role gates | current |
 | 5 | 0.4.0 | Dashboard Slice | Vertical slice | Dashboard reads real local data and alert thresholds | planned |
 | 6 | 0.5.0 | Credential Management | Vertical slice | Admin credential viewer/editor with no secret leakage | planned |
 | 7 | 0.6.0 | Email Accounts Local | Vertical slice | Local email lifecycle with generated passwords and audit | planned |
@@ -206,8 +206,9 @@ Constraints:
 
 ## 0.2.0 — Data Model & Migrations
 
-Status: current
+Status: done
 Started: 2026-11-26
+Completed: 2026-11-26
 Method: schema-led slice
 Goal: Make V1 schema real and migration-backed before UI workflows rely on data.
 
@@ -245,7 +246,8 @@ Constraints:
 
 ## 0.3.0 — App Shell & Roles
 
-Status: planned
+Status: current
+Started: 2026-11-26
 Method: UX workflow slice
 Goal: Establish the admin/viewer experience boundary before write workflows exist.
 
