@@ -1,4 +1,4 @@
-<!-- AUTO_START | hash: 5d1a97b8 | built: 2026-11-26T09:06 -->
+<!-- AUTO_START | hash: 5d1a97b8 | built: 2026-11-26T09:21 -->
 # Context: `src-tauri/src/sync`
 
 > **[auto-generated — không sửa tay phần này]**  

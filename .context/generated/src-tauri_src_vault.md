@@ -1,11 +1,21 @@
-<!-- AUTO_START | hash: cdb0f3c8 | built: 2026-11-26T09:06 -->
+<!-- AUTO_START | hash: c2a8515a | built: 2026-11-26T09:21 -->
 # Context: `src-tauri/src/vault`
 
 > **[auto-generated — không sửa tay phần này]**  
 > Language: `rust`  
-> Source files: 6
+> Source files: 7
 
 ## [auto] Public Functions
+
+### `classify_expiry` (line 52)
+```rust
+pub fn classify_expiry(expires_at: Option<i64>, now: i64) -> AlertLevel
+```
+
+### `summary` (line 66)
+```rust
+pub fn summary(conn: &Connection, now: i64, include_admin: bool) -> Result<Dashboard, VaultError>
+```
 
 ### `code` (line 24)
 ```rust
@@ -109,6 +119,49 @@ pub fn lock(mut self) -> Result<(), VaultError>
 
 ## [auto] Structs
 
+### `ProviderRow`
+_derives: Debug, Clone, Copy, PartialEq, Eq, Serialize, Debug, Clone, PartialEq, Serialize_
+
+| Field | Type |
+|-------|------|
+| `provider` | `String` |
+| `service_count` | `i64` |
+| `monthly_cost` | `f64` |
+
+### `AttentionRow`
+_derives: Debug, Clone, PartialEq, Serialize, Debug, Clone, PartialEq, Serialize_
+
+| Field | Type |
+|-------|------|
+| `label` | `String` |
+| `kind` | `String` |
+| `alert` | `AlertLevel` |
+| `expires_at` | `i64` |
+| `days_remaining` | `i64` |
+
+### `DiskRow`
+_derives: Debug, Clone, PartialEq, Serialize, Debug, Clone, PartialEq, Serialize, Debug, Clone, PartialEq, Serialize_
+
+| Field | Type |
+|-------|------|
+| `label` | `String` |
+| `used_mb` | `i64` |
+| `quota_mb` | `i64` |
+
+### `Dashboard`
+_derives: Debug, Clone, PartialEq, Serialize, Debug, Clone, PartialEq, Serialize, Debug, Clone, PartialEq, Serialize_
+
+| Field | Type |
+|-------|------|
+| `monthly_cost` | `f64` |
+| `active_services` | `i64` |
+| `alert_red` | `i64` |
+| `alert_yellow` | `i64` |
+| `providers` | `Vec<ProviderRow>` |
+| `attention` | `Vec<AttentionRow>` |
+| `email_count` | `Option<i64>` |
+| `disks` | `Option<Vec<DiskRow>>` |
+
 ### `Header`
 _derives: Clone, Debug, PartialEq, Eq_
 
@@ -161,17 +214,17 @@ _derives: Debug, Default, Serialize, Deserialize_
 ## [auto] Key Imports
 
 ```
-use thiserror::Error;
+use rusqlite::Connection;
+use serde::Serialize;
 use super::error::VaultError;
+use super::*;
+use thiserror::Error;
 use super::kdf::KdfParams;
 use argon2::{Algorithm, Argon2, Params, Version};
 use zeroize::{Zeroize, Zeroizing};
-use rusqlite::Connection;
+pub use dashboard::{summary, Dashboard};
 pub use error::VaultError;
-pub use store::{OpenVault, Profile, VaultStore};
-use std::fs;
-use std::path::{Path, PathBuf};
-// ... +8 more
+// ... +10 more
 ```
 
 <!-- AUTO_END -->

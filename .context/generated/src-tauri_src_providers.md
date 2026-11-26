@@ -1,4 +1,4 @@
-<!-- AUTO_START | hash: b7e3e8cd | built: 2026-11-26T09:06 -->
+<!-- AUTO_START | hash: b7e3e8cd | built: 2026-11-26T09:21 -->
 # Context: `src-tauri/src/providers`
 
 > **[auto-generated — không sửa tay phần này]**  

@@ -84,3 +84,16 @@ Milestone:  V1
 Decision:   [human fill in]
 
 ---
+
+## 2026-11-26T09:21 | staleness | src_api
+Status:     OPEN
+Tension:    `[auto]` thay đổi nhưng `[manual]` chưa review
+Context:    Hash mismatch trong `.context/src_api.md` — `68eac97c` → `5f03c1e6` (built: 2026-11-26T09:06)
+Proposal:   Review `[manual]` Design Decisions và Invariants của module `src_api`, confirm hoặc update nếu cần, rebuild để clear warning
+Constraint: `[manual]` có thể outdated so với code thực tế
+Severity:   low
+Tags:       staleness, src_api
+Milestone:  V1
+Decision:   [human fill in]
+
+---

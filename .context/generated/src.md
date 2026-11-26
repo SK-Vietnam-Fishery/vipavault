@@ -1,15 +1,25 @@
-<!-- AUTO_START | hash: 3614b5dd | built: 2026-11-26T09:06 -->
+<!-- AUTO_START | hash: c9ae416d | built: 2026-11-26T09:21 -->
 # Context: `src`
 
 > **[auto-generated — không sửa tay phần này]**  
 > Language: `typescript`  
-> Source files: 3
+> Source files: 4
 
 ## [auto] Public Functions
 
-### `App` (line 7)
+### `App` (line 8)
 ```typescript
 export function App({ client }: { client: VaultClient })
+```
+
+### `DashboardView` (line 3)
+```typescript
+export function DashboardView({ data }: { data: Dashboard })
+```
+
+### `alertText` (line 85)
+```typescript
+export function alertText(level: AlertLevel): string
 ```
 
 ## [auto] Key Imports
@@ -18,12 +28,14 @@ export function App({ client }: { client: VaultClient })
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
-import type { Profile, VaultClient } from "./api/types";
+import type { AppSettings, Dashboard, Profile, VaultClient } from "./api/types";
 import { FormEvent, useEffect, useState } from "react";
+import { DashboardView } from "./Dashboard";
+import type { AlertLevel, Dashboard } from "./api/types";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { tauriClient } from "./api/tauriClient";
-import "./styles.css";
+// ... +1 more
 ```
 
 <!-- AUTO_END -->

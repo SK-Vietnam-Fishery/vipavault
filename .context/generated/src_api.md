@@ -1,4 +1,4 @@
-<!-- AUTO_START | hash: 68eac97c | built: 2026-11-26T09:06 -->
+<!-- AUTO_START | hash: 5f03c1e6 | built: 2026-11-26T09:21 -->
 # Context: `src/api`
 
 > **[auto-generated — không sửa tay phần này]**  
@@ -21,6 +21,58 @@ export function tauriClient()
 | `id` | `string` |
 | `display_name` | `string` |
 
+### `MachineRole`
+
+### `AppSettings`
+
+| Field | Type |
+|-------|------|
+| `machine_role` | `MachineRole` |
+| `sync_enabled` | `boolean` |
+| `operator_email` | `string | null` |
+| `operator_label` | `string` |
+
+### `AlertLevel`
+
+### `AttentionRow`
+
+| Field | Type |
+|-------|------|
+| `label` | `string` |
+| `kind` | `string` |
+| `alert` | `AlertLevel` |
+| `expires_at` | `number` |
+| `days_remaining` | `number` |
+
+### `ProviderRow`
+
+| Field | Type |
+|-------|------|
+| `rovider` | `string` |
+| `service_count` | `number` |
+| `monthly_cost` | `number` |
+
+### `DiskRow`
+
+| Field | Type |
+|-------|------|
+| `label` | `string` |
+| `sed_mb` | `number` |
+| `quota_mb` | `number` |
+
+### `Dashboard`
+
+| Field | Type |
+|-------|------|
+| `monthly_cost` | `number` |
+| `active_services` | `number` |
+| `alert_red` | `number` |
+| `alert_yellow` | `number` |
+| `roviders` | `ProviderRow[]` |
+| `attention` | `AttentionRow[]` |
+| `email_count` | `number | null` |
+| `disks` | `DiskRow[] | null` |
+
 ### `VaultClient`
 
 | Field | Type |
@@ -29,12 +81,15 @@ export function tauriClient()
 | `createVault` | `(displayName: string, password: string) => Promise<Profile>` |
 | `openVault` | `(profileId: string, password: string) => Promise<Profile>` |
 | `lockVault` | `() => Promise<void>` |
+| `getAppSettings` | `() => Promise<AppSettings>` |
+| `setOperatorEmail` | `(email: string) => Promise<AppSettings>` |
+| `dashboardSummary` | `() => Promise<Dashboard>` |
 
 ## [auto] Key Imports
 
 ```
 import { invoke } from "@tauri-apps/api/core";
-import type { Profile, VaultClient } from "./types";
+import type { AppSettings, Dashboard, Profile, VaultClient } from "./types";
 ```
 
 <!-- AUTO_END -->
