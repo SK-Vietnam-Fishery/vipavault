@@ -71,3 +71,16 @@ Milestone:  V1
 Decision:   [human fill in]
 
 ---
+
+## 2026-11-26T09:06 | staleness | src-tauri_src_providers
+Status:     OPEN
+Tension:    `[auto]` thay đổi nhưng `[manual]` chưa review
+Context:    Hash mismatch trong `.context/src-tauri_src_providers.md` — `c4f7706d` → `b7e3e8cd` (built: 2026-11-26T08:58)
+Proposal:   Review `[manual]` Design Decisions và Invariants của module `src-tauri_src_providers`, confirm hoặc update nếu cần, rebuild để clear warning
+Constraint: `[manual]` có thể outdated so với code thực tế
+Severity:   low
+Tags:       staleness, src-tauri_src_providers
+Milestone:  V1
+Decision:   [human fill in]
+
+---
