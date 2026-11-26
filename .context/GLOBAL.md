@@ -22,6 +22,7 @@ Load file context của module cụ thể khi làm việc với nó:
 - [`src-tauri/src/providers`](.context/generated/src-tauri_src_providers.md)
 - [`src-tauri/src/sync`](.context/generated/src-tauri_src_sync.md)
 - [`src-tauri/src/vault`](.context/generated/src-tauri_src_vault.md)
+- [`src/api`](.context/generated/src_api.md)
 - [`src/test`](.context/generated/src_test.md)
 
 ## [auto] Rust Dependencies (Cargo.toml)

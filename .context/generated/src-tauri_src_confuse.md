@@ -1,4 +1,4 @@
-<!-- AUTO_START | hash: 2c313e7e | built: 2026-11-26T08:52 -->
+<!-- AUTO_START | hash: 2c313e7e | built: 2026-11-26T08:58 -->
 # Context: `src-tauri/src/confuse`
 
 > **[auto-generated — không sửa tay phần này]**  

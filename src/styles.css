@@ -1,9 +1,19 @@
 :root {
-  color: #17202a;
-  background: #f6f8fb;
-  font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #1c2430;
+  --muted: #5c6b7a;
+  --line: #e2e6eb;
+  --accent: #1f3a5f;
+  --danger: #8c2f2f;
+  --warn: #8a5a12;
+  --ok: #1e6b45;
+  --radius: 8px;
+  --space: 8px;
+  --font: "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--font);
 }
 
 * {
@@ -18,33 +28,72 @@ body {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 32px;
+  padding: calc(var(--space) * 4);
 }
 
-.boot-panel {
-  width: min(100%, 560px);
-  padding: 28px;
-  border: 1px solid #d8dee8;
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.eyebrow {
-  margin: 0 0 8px;
-  color: #526173;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
+.card {
+  width: min(100%, 420px);
+  padding: calc(var(--space) * 3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 h1 {
-  margin: 0;
-  font-size: 2rem;
-  line-height: 1.15;
+  margin: 0 0 calc(var(--space) * 2);
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
-.summary {
-  margin: 12px 0 0;
-  color: #344054;
-  line-height: 1.6;
+label,
+button,
+input,
+select {
+  font: inherit;
+}
+
+label {
+  display: grid;
+  gap: var(--space);
+  margin-bottom: calc(var(--space) * 2);
+}
+
+input,
+select {
+  width: 100%;
+  padding: calc(var(--space) * 1.25) calc(var(--space) * 1.5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+button {
+  border-radius: var(--radius);
+  padding: calc(var(--space) * 1.25) calc(var(--space) * 2);
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--accent);
+  color: #f7f8fa;
+  border: 1px solid var(--accent);
+}
+
+.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+form .primary {
+  margin-top: var(--space);
 }

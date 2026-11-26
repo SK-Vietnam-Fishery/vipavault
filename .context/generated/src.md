@@ -1,4 +1,4 @@
-<!-- AUTO_START | hash: 47870b74 | built: 2026-11-26T08:52 -->
+<!-- AUTO_START | hash: 3614b5dd | built: 2026-11-26T08:58 -->
 # Context: `src`
 
 > **[auto-generated — không sửa tay phần này]**  
@@ -7,18 +7,22 @@
 
 ## [auto] Public Functions
 
-### `App` (line 1)
+### `App` (line 7)
 ```typescript
-export function App()
+export function App({ client }: { client: VaultClient })
 ```
 
 ## [auto] Key Imports
 
 ```
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { App } from "./App";
+import type { Profile, VaultClient } from "./api/types";
+import { FormEvent, useEffect, useState } from "react";
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { tauriClient } from "./api/tauriClient";
 import "./styles.css";
 ```
 

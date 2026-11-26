@@ -27,5 +27,5 @@ React + TypeScript + Vite UI; admin vs viewer presentation.
 
 ## [manual] Behavior chưa implement
 
-- Profile switcher, unlock flow — 0.1.1/0.3.0.
-- Nested credential tree UI — 0.5.0+ (tier model).
+- Unlock/create (0.1.1): tên vault + mật khẩu chính. Dòng email ở 0.3.0.
+- Nested credential tree — 0.5.0+.
