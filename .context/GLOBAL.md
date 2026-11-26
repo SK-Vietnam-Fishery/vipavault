@@ -27,9 +27,15 @@ Load file context của module cụ thể khi làm việc với nó:
 ## [auto] Rust Dependencies (Cargo.toml)
 
 ```
+argon2
+getrandom
+rusqlite
 serde
 serde_json
 tauri
+thiserror
+uuid
+zeroize
 ```
 
 <!-- AUTO_END -->

@@ -1,4 +1,4 @@
-<!-- AUTO_START | hash: 47870b74 | built: 2026-08-14T14:26 -->
+<!-- AUTO_START | hash: 47870b74 | built: 2026-11-26T08:43 -->
 # Context: `src`
 
 > **[auto-generated — không sửa tay phần này]**  

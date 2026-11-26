@@ -1,9 +1,173 @@
-<!-- AUTO_START | hash: 09068922 | built: 2026-08-14T14:26 -->
+<!-- AUTO_START | hash: 58d5bb6b | built: 2026-11-26T08:43 -->
 # Context: `src-tauri/src/vault`
 
 > **[auto-generated — không sửa tay phần này]**  
 > Language: `rust`  
-> Source files: 1
+> Source files: 5
+
+## [auto] Public Functions
+
+### `code` (line 24)
+```rust
+pub fn code(self) -> &'static str
+```
+
+### `encode` (line 14)
+```rust
+pub fn encode(header: &Header) -> [u8; HEADER_LEN]
+```
+
+### `decode` (line 25)
+```rust
+pub fn decode(bytes: &[u8]) -> Result<(Header, &[u8]), VaultError>
+```
+
+### `wrap` (line 64)
+```rust
+pub fn wrap(header: &Header, payload: &[u8]) -> Vec<u8>
+```
+
+### `looks_like_plaintext_sqlite` (line 71)
+```rust
+pub fn looks_like_plaintext_sqlite(payload: &[u8]) -> bool
+```
+
+### `production` (line 15) — Spec §3: 64 MiB, 3 iterations. Parallelism is unspecified; 1 keeps the cost on one core.
+```rust
+pub fn production() -> Self
+```
+
+### `fast` (line 24)
+```rust
+pub fn fast() -> Self
+```
+
+### `derive` (line 37)
+```rust
+pub fn derive(password: &str, salt: &[u8], params: KdfParams) -> Result<Self, VaultError>
+```
+
+### `random_salt` (line 61)
+```rust
+pub fn random_salt() -> Result<[u8; 32], VaultError>
+```
+
+### `encode_hex` (line 67)
+```rust
+pub fn encode_hex(bytes: &[u8]) -> Zeroizing<String>
+```
+
+### `new` (line 39)
+```rust
+pub fn new(data_dir: impl Into<PathBuf>) -> Self
+```
+
+### `list_profiles` (line 45)
+```rust
+pub fn list_profiles(&self) -> Result<Vec<Profile>, VaultError>
+```
+
+### `create` (line 49)
+```rust
+pub fn create(&self, display_name: &str, password: &str) -> Result<OpenVault, VaultError>
+```
+
+### `create_with_kdf` (line 54)
+```rust
+pub fn create_with_kdf(&self, display_name: &str, password: &str, params: KdfParams) -> Result<OpenVault, VaultError>
+```
+
+### `open` (line 121)
+```rust
+pub fn open(&self, profile_id: &str, password: &str) -> Result<OpenVault, VaultError>
+```
+
+### `profile` (line 201)
+```rust
+pub fn profile(&self) -> &Profile
+```
+
+### `connection` (line 205)
+```rust
+pub fn connection(&self) -> Result<&Connection, VaultError>
+```
+
+### `save` (line 209)
+```rust
+pub fn save(&mut self) -> Result<(), VaultError>
+```
+
+### `lock` (line 215)
+```rust
+pub fn lock(mut self) -> Result<(), VaultError>
+```
+
+## [auto] Structs
+
+### `Header`
+_derives: Clone, Debug, PartialEq, Eq_
+
+| Field | Type |
+|-------|------|
+| `salt` | `[u8; 32]` |
+| `params` | `KdfParams` |
+
+### `KdfParams`
+_derives: Clone, Copy, Debug, PartialEq, Eq_
+
+| Field | Type |
+|-------|------|
+| `memory_kib` | `u32` |
+| `iterations` | `u32` |
+| `parallelism` | `u32` |
+
+### `DerivedKey`
+_derives: Clone, Copy, Debug, PartialEq, Eq, Zeroize_
+
+### `Profile`
+_derives: Debug, Clone, Serialize, Deserialize, PartialEq, Eq_
+
+| Field | Type |
+|-------|------|
+| `id` | `String` |
+| `display_name` | `String` |
+| `hvault_path` | `String` |
+| `created_at` | `i64` |
+
+### `VaultStore`
+_derives: Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Debug, Default, Serialize, Deserialize_
+
+| Field | Type |
+|-------|------|
+| `data_dir` | `PathBuf` |
+
+### `OpenVault`
+_derives: Debug, Default, Serialize, Deserialize_
+
+| Field | Type |
+|-------|------|
+| `conn` | `Option<Connection>` |
+| `key` | `DerivedKey` |
+| `header` | `Header` |
+| `hvault_path` | `PathBuf` |
+| `session_path` | `PathBuf` |
+| `rofile` | `Profile` |
+
+## [auto] Key Imports
+
+```
+use thiserror::Error;
+use super::error::VaultError;
+use super::kdf::KdfParams;
+use argon2::{Algorithm, Argon2, Params, Version};
+use zeroize::{Zeroize, Zeroizing};
+pub use error::VaultError;
+pub use store::{OpenVault, Profile, VaultStore};
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::time::{SystemTime, UNIX_EPOCH};
+// ... +8 more
+```
 
 <!-- AUTO_END -->
 

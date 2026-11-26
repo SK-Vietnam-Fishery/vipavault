@@ -31,9 +31,11 @@ Mã hóa và lifecycle file `.hvault`: create, open, lock, multi-profile metadat
 - Lock path zeroizes — test với mock/key inspection pattern.
 - Master password never written to disk or app settings.
 
-## [manual] Behavior chưa implement — Milestone 0.1.1
+## [manual] Behavior — Milestone 0.1.1
 
-- Create/open/lock `.hvault` commands.
-- SQLCipher + rusqlite (or equivalent) integration.
-- Argon2id KDF wiring.
-- Error types không leak secrets.
+- `VaultStore` create/open/lock qua `rusqlite` SQLCipher. Header 80 byte (magic, salt, KDF) + payload. Salt đi cùng file.
+- Argon2id production: 64 MiB, iterations 3, parallelism 1, salt 32 byte. Lệnh IPC chỉ dùng production. KDF yếu nằm sau `#[cfg(test)]`.
+- Lock và `Drop` gọi `zeroize()` trên derived key rồi xoá session file.
+- `profiles.json` không có field mật khẩu.
+- IPC create/open/lock nằm ở slice command kế tiếp.
+- Idle auto-lock: chưa làm — tension `idle_lock_deferred`.
