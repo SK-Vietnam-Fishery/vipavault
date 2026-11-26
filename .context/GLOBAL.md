@@ -65,6 +65,7 @@ Bắt đầu từ `.context/README.md` nếu folder trông rối.
 ### Decisions & planning
 
 - `.context/decisions/` — approved decision records
+- `.context/planning/EXECUTION_0_1_0_TO_0_4_0.md` — active plan 0.1.0–0.4.0 (2026-11-26)
 - `.context/planning/MILESTONES_REFERENCE.md` — full roadmap (không load mặc định)
 - `.context/proposals/` — chưa approve (không load mặc định)
 

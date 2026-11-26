@@ -1,5 +1,7 @@
 # Agent Automation Plan — VipaVault
 
+> **Superseded for execution 2026-11-26:** Active plan through 0.4.0 is `.context/planning/EXECUTION_0_1_0_TO_0_4_0.md` (test-after, human scope 0.1.0–0.4.0). This file stays the historical 0.1.0 DAG.
+
 > **Mục đích:** Kịch bản làm việc **tự động** cho agent (Cursor / Grok / CLI) — từng slice, gate kiểm tra, điểm dừng cần human.  
 > **Không thay** `.context/MILESTONES.md` (execution boundary) hay `AGENTS.md` (protocol).  
 > **Load khi:** human yêu cầu chạy agent tự động, hoặc bắt đầu / hoàn thành milestone.  

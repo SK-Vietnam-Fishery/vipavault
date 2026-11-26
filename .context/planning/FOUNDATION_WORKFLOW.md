@@ -1,5 +1,7 @@
 # Foundation Workflow — Tauri / Rust / React
 
+> **Superseded for execution 2026-11-26:** This file still describes the 0.1.0 foundation. The run through 0.4.0 follows `.context/planning/EXECUTION_0_1_0_TO_0_4_0.md`. It does not switch the repo to permanent AUTO.
+
 > **Phạm vi:** Chỉ **nền móng** desktop Tauri 2.x (milestone **0.1.0**, mở rộng tùy human tới **0.1.1**).  
 > **Không** thay `AGENTS.md` (governance toàn project) hay spec sản phẩm.  
 > **Chế độ:** **AUTO** (agent + slice + commit) **hiện tại** → **MANUAL** khi bắt đầu implement sản phẩm (từ **0.2.0** trở đi, trừ khi human nói sớm hơn).
