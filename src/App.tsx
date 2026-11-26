@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 
-import type { Profile, VaultClient } from "./api/types";
+import type { AppSettings, Profile, VaultClient } from "./api/types";
 
 type Phase = "loading" | "form" | "open";
 
@@ -12,17 +12,20 @@ export function App({ client }: { client: VaultClient }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [openName, setOpenName] = useState("");
+  const [settings, setSettings] = useState<AppSettings | null>(null);
+  const [emailDraft, setEmailDraft] = useState("");
+  const [editingEmail, setEditingEmail] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    client
-      .listProfiles()
-      .then((rows) => {
+    Promise.all([client.listProfiles(), client.getAppSettings()])
+      .then(([rows, loaded]) => {
         if (cancelled) {
           return;
         }
         setProfiles(rows);
         setSelectedId(rows[0]?.id ?? "");
+        setSettings(loaded);
         setPhase("form");
       })
       .catch(() => {
@@ -36,6 +39,8 @@ export function App({ client }: { client: VaultClient }) {
     };
   }, [client]);
 
+  const needsEmail = settings?.operator_email == null || editingEmail;
+
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     if (profiles.length === 0 && displayName.trim().length === 0) {
@@ -48,6 +53,11 @@ export function App({ client }: { client: VaultClient }) {
     }
     setError("");
     try {
+      if (needsEmail && emailDraft.trim().length > 0) {
+        const saved = await client.setOperatorEmail(emailDraft.trim());
+        setSettings(saved);
+        setEditingEmail(false);
+      }
       const profile =
         profiles.length === 0
           ? await client.createVault(displayName.trim(), password)
@@ -73,9 +83,12 @@ export function App({ client }: { client: VaultClient }) {
         {phase === "loading" ? <p className="muted">Đang đọc vault…</p> : null}
         {phase === "open" ? (
           <div>
-            <p>
-              Đã mở <strong data-testid="open-vault-name">{openName}</strong>
+            <p className="shell-meta">
+              <strong data-testid="open-vault-name">{openName}</strong>
+              <span data-testid="operator-label">{settings?.operator_label}</span>
+              <span data-testid="role-badge">{roleText(settings)}</span>
             </p>
+            <p>Vault đã mở.</p>
             <button type="button" className="secondary" onClick={onLock}>
               Khoá
             </button>
@@ -113,6 +126,23 @@ export function App({ client }: { client: VaultClient }) {
                 </select>
               </label>
             ) : null}
+            {needsEmail ? (
+              <label>
+                Bạn là ai?
+                <input
+                  data-testid="operator-email"
+                  value={emailDraft}
+                  onChange={(event) => setEmailDraft(event.target.value)}
+                />
+              </label>
+            ) : (
+              <p>
+                Người mở <span data-testid="operator-label">{settings?.operator_label}</span>{" "}
+                <button type="button" className="secondary" onClick={() => setEditingEmail(true)}>
+                  Đổi
+                </button>
+              </p>
+            )}
             <label>
               Mật khẩu chính
               <input
@@ -151,5 +181,12 @@ function messageFor(caught: unknown): string {
   if (code === "empty_password") {
     return "Nhập mật khẩu chính.";
   }
+  if (code === "invalid_email") {
+    return "Email không đúng định dạng.";
+  }
   return "Không mở được vault.";
+}
+
+function roleText(settings: AppSettings | null): string {
+  return settings?.machine_role === "viewer" ? "Chỉ đọc" : "Quản trị";
 }

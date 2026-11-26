@@ -1,11 +1,18 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
-import type { Profile, VaultClient } from "./api/types";
+import type { AppSettings, Profile, VaultClient } from "./api/types";
 
 function profile(id: string, name: string): Profile {
   return { id, display_name: name };
 }
+
+const savedSettings: AppSettings = {
+  machine_role: "admin",
+  sync_enabled: true,
+  operator_email: "it@vipa.vn",
+  operator_label: "it@vipa.vn",
+};
 
 function client(partial: Partial<VaultClient> = {}): VaultClient {
   return {
@@ -13,6 +20,8 @@ function client(partial: Partial<VaultClient> = {}): VaultClient {
     createVault: vi.fn().mockResolvedValue(profile("1", "Fishery")),
     openVault: vi.fn().mockResolvedValue(profile("1", "Fishery")),
     lockVault: vi.fn().mockResolvedValue(undefined),
+    getAppSettings: vi.fn().mockResolvedValue(savedSettings),
+    setOperatorEmail: vi.fn().mockResolvedValue(savedSettings),
     ...partial,
   };
 }
@@ -75,5 +84,46 @@ describe("unlock", () => {
     const select = await screen.findByTestId("vault-select");
     expect(select).toHaveDisplayValue("Fishery");
     expect(screen.getAllByRole("option")).toHaveLength(2);
+  });
+
+  it("asks for an operator email on first run and shows a label later", async () => {
+    const user = userEvent.setup();
+    const first = client({
+      getAppSettings: vi.fn().mockResolvedValue({
+        machine_role: "admin",
+        sync_enabled: true,
+        operator_email: null,
+        operator_label: "shinkuro",
+      }),
+    });
+    const { unmount } = render(<App client={first} />);
+    expect(await screen.findByTestId("operator-email")).toBeInTheDocument();
+    unmount();
+
+    const later = client();
+    render(<App client={later} />);
+    expect(await screen.findByTestId("operator-label")).toHaveTextContent("it@vipa.vn");
+    expect(screen.queryByTestId("operator-email")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Mật khẩu chính")).toHaveAttribute("type", "password");
+    expect(screen.getAllByRole("textbox")).toHaveLength(1);
+    expect(user).toBeDefined();
+  });
+
+  it("viewer shell has no write or sync button", async () => {
+    const user = userEvent.setup();
+    const api = client({
+      listProfiles: vi.fn().mockResolvedValue([profile("a", "Fishery")]),
+      getAppSettings: vi.fn().mockResolvedValue({
+        machine_role: "viewer",
+        sync_enabled: false,
+        operator_email: "ceo@vipa.vn",
+        operator_label: "ceo@vipa.vn",
+      }),
+    });
+    render(<App client={api} />);
+    await user.type(await screen.findByLabelText("Mật khẩu chính"), "secret");
+    await user.click(screen.getByRole("button", { name: "Mở vault" }));
+    expect(await screen.findByTestId("role-badge")).toHaveTextContent("Chỉ đọc");
+    expect(screen.queryByRole("button", { name: /đồng bộ|thêm|sửa|xoá/i })).not.toBeInTheDocument();
   });
 });

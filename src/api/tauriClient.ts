@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 
-import type { Profile, VaultClient } from "./types";
+import type { AppSettings, Profile, VaultClient } from "./types";
 
 export const tauriClient: VaultClient = {
   listProfiles: () => invoke<Profile[]>("list_profiles"),
@@ -9,4 +9,6 @@ export const tauriClient: VaultClient = {
   openVault: (profileId, password) =>
     invoke<Profile>("open_vault", { profileId, password }),
   lockVault: () => invoke<void>("lock_vault"),
+  getAppSettings: () => invoke<AppSettings>("get_app_settings"),
+  setOperatorEmail: (email) => invoke<AppSettings>("set_operator_email", { email }),
 };
