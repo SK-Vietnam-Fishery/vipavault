@@ -1,9 +1,9 @@
-<!-- AUTO_START | hash: 58d5bb6b | built: 2026-11-26T08:58 -->
+<!-- AUTO_START | hash: cdb0f3c8 | built: 2026-11-26T09:06 -->
 # Context: `src-tauri/src/vault`
 
 > **[auto-generated — không sửa tay phần này]**  
 > Language: `rust`  
-> Source files: 5
+> Source files: 6
 
 ## [auto] Public Functions
 
@@ -57,6 +57,11 @@ pub fn random_salt() -> Result<[u8; 32], VaultError>
 pub fn encode_hex(bytes: &[u8]) -> Zeroizing<String>
 ```
 
+### `apply` (line 8)
+```rust
+pub fn apply(conn: &Connection) -> Result<(), VaultError>
+```
+
 ### `new` (line 39)
 ```rust
 pub fn new(data_dir: impl Into<PathBuf>) -> Self
@@ -77,27 +82,27 @@ pub fn create(&self, display_name: &str, password: &str) -> Result<OpenVault, Va
 pub fn create_with_kdf(&self, display_name: &str, password: &str, params: KdfParams) -> Result<OpenVault, VaultError>
 ```
 
-### `open` (line 121)
+### `open` (line 122)
 ```rust
 pub fn open(&self, profile_id: &str, password: &str) -> Result<OpenVault, VaultError>
 ```
 
-### `profile` (line 201)
+### `profile` (line 208)
 ```rust
 pub fn profile(&self) -> &Profile
 ```
 
-### `connection` (line 205)
+### `connection` (line 212)
 ```rust
 pub fn connection(&self) -> Result<&Connection, VaultError>
 ```
 
-### `save` (line 209)
+### `save` (line 216)
 ```rust
 pub fn save(&mut self) -> Result<(), VaultError>
 ```
 
-### `lock` (line 215)
+### `lock` (line 222)
 ```rust
 pub fn lock(mut self) -> Result<(), VaultError>
 ```
@@ -161,11 +166,11 @@ use super::error::VaultError;
 use super::kdf::KdfParams;
 use argon2::{Algorithm, Argon2, Params, Version};
 use zeroize::{Zeroize, Zeroizing};
+use rusqlite::Connection;
 pub use error::VaultError;
 pub use store::{OpenVault, Profile, VaultStore};
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::time::{SystemTime, UNIX_EPOCH};
 // ... +8 more
 ```
 

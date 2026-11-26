@@ -1,9 +1,22 @@
-<!-- AUTO_START | hash: c4f7706d | built: 2026-11-26T08:58 -->
+<!-- AUTO_START | hash: b7e3e8cd | built: 2026-11-26T09:06 -->
 # Context: `src-tauri/src/providers`
 
 > **[auto-generated — không sửa tay phần này]**  
 > Language: `rust`  
-> Source files: 1
+> Source files: 2
+
+## [auto] Public Functions
+
+### `route` (line 13)
+```rust
+pub fn route(provider_type: &str, auth_scheme: &str) -> Route
+```
+
+## [auto] Key Imports
+
+```
+use super::*;
+```
 
 <!-- AUTO_END -->
 

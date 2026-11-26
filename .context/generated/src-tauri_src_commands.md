@@ -1,4 +1,4 @@
-<!-- AUTO_START | hash: 5f5357a7 | built: 2026-11-26T08:58 -->
+<!-- AUTO_START | hash: 5f5357a7 | built: 2026-11-26T09:06 -->
 # Context: `src-tauri/src/commands`
 
 > **[auto-generated — không sửa tay phần này]**  
