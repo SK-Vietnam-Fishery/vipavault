@@ -8,6 +8,8 @@ fn main() {
                 "create_vault",
                 "open_vault",
                 "lock_vault",
+                "get_app_settings",
+                "set_operator_email",
             ]),
         ),
     )

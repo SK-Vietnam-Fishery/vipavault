@@ -104,12 +104,15 @@ impl VaultSession {
 
 pub struct AppState {
     pub session: Mutex<VaultSession>,
+    pub settings_path: PathBuf,
 }
 
 impl AppState {
     pub fn new(data_dir: impl Into<PathBuf>) -> Self {
+        let data_dir = data_dir.into();
         Self {
-            session: Mutex::new(VaultSession::new(data_dir)),
+            session: Mutex::new(VaultSession::new(&data_dir)),
+            settings_path: data_dir.join("app_settings.json"),
         }
     }
 }

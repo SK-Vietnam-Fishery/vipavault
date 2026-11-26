@@ -17,6 +17,8 @@
     "allow-list-profiles",
     "allow-create-vault",
     "allow-open-vault",
-    "allow-lock-vault"
+    "allow-lock-vault",
+    "allow-get-app-settings",
+    "allow-set-operator-email"
   ]
 }

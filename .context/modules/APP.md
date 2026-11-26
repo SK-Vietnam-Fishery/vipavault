@@ -12,7 +12,7 @@ Tauri app bootstrap, workspace config, foundation milestone.
 - Tauri 2.x desktop target — không web-only deployment V1.
 - `build_app()` trong `lib.rs` — testable without `dist/`; `generate_context!()` chỉ `main.rs` (`[[bin]] test = false`).
 - Capabilities least-privilege: `src-tauri/capabilities/default.json` — `allow-app-status` + core defaults; window label `main`.
-- `app_settings.json` per-machine ngoài vault: `machine_role`, `sync_enabled`.
+- `app_settings.json` per-machine ngoài vault: `machine_role`, `sync_enabled`, `operator_email`. Đọc/ghi qua `commands/settings.rs`. Thiếu file → admin + sync bật. Role lạ → viewer và sync tắt.
 - Data dir: `~/.vipavault/` (profiles + `.hvault` files).
 - Login V1: unlock master password only; `operator_email` in `app_settings.json` (backend Rust, regex format, whoami fallback, not auth); UI vault → email label → password; first-run email input. FULL: Share Package — questionnaire §Auth.
 

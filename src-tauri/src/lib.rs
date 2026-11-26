@@ -29,7 +29,9 @@ pub fn build_app() -> tauri::Builder<tauri::Wry> {
             commands::list_profiles,
             commands::create_vault,
             commands::open_vault,
-            commands::lock_vault
+            commands::lock_vault,
+            commands::get_app_settings,
+            commands::set_operator_email
         ])
 }
 

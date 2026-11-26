@@ -1,4 +1,5 @@
 mod session;
+mod settings;
 
 use tauri::State;
 use zeroize::Zeroize;
@@ -69,6 +70,19 @@ pub fn lock_vault(state: State<'_, AppState>) -> Result<(), ApiError> {
         code: "lock_poisoned",
     })?;
     session.lock()
+}
+
+#[tauri::command]
+pub fn get_app_settings(state: State<'_, AppState>) -> settings::AppSettings {
+    settings::load(&state.settings_path)
+}
+
+#[tauri::command]
+pub fn set_operator_email(
+    state: State<'_, AppState>,
+    email: String,
+) -> Result<settings::AppSettings, ApiError> {
+    settings::set_operator_email(&state.settings_path, &email)
 }
 
 #[cfg(test)]

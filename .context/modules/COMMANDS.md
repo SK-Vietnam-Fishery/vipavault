@@ -14,7 +14,7 @@ Tauri command surface giữa React frontend và Rust backend.
 - Error response không chứa secret values.
 - 0.1.0: `app_status`.
 - 0.1.1: `vault_status`, `list_profiles`, `create_vault`, `open_vault`, `lock_vault`. Lỗi IPC là mã ổn định (`unlock_failed`, `session_open`). Password được `zeroize()` trong session. Một vault mở tại một thời điểm.
-- 0.3.0: `get_app_settings`, `set_operator_email` (plaintext + regex format; không secret).
+- 0.3.0: `get_app_settings`, `set_operator_email` (plaintext + regex format; không secret). Không có command đổi `machine_role`. `ensure_write` / `ensure_provider_api` chặn viewer và `sync_enabled = false`.
 
 ## [manual] Invariants & Constraints
 
