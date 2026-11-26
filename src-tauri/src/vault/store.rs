@@ -87,6 +87,7 @@ impl VaultStore {
         let conn = open_keyed(&session_path, &key)?;
         conn.execute_batch(SCHEMA_BOOTSTRAP)
             .map_err(|_| VaultError::Database)?;
+        super::migrate::apply(&conn)?;
 
         let profile = Profile {
             id,
@@ -149,15 +150,21 @@ impl VaultStore {
                 return Err(error);
             }
         };
+        if let Err(error) = super::migrate::apply(&conn) {
+            let _ = fs::remove_file(&session_path);
+            return Err(error);
+        }
 
-        Ok(OpenVault {
+        let mut open = OpenVault {
             conn: Some(conn),
             key,
             header,
             hvault_path,
             session_path,
             profile,
-        })
+        };
+        open.save()?;
+        Ok(open)
     }
 
     fn profiles_path(&self) -> PathBuf {
@@ -486,5 +493,81 @@ mod tests {
         assert_eq!(reopened.profile().display_name, "Vipa");
         reopened.lock().unwrap();
         let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn v1_schema_applies_once() {
+        let (dir, store) = temp_store();
+        let open = store
+            .create_with_kdf("Vipa", "test-password", KdfParams::fast())
+            .unwrap();
+        assert_schema(open.connection().unwrap());
+        let id = open.profile().id.clone();
+        open.lock().unwrap();
+
+        let again = store.open(&id, "test-password").unwrap();
+        let versions: i64 = again
+            .connection()
+            .unwrap()
+            .query_row("SELECT COUNT(*) FROM schema_migrations", [], |row| row.get(0))
+            .unwrap();
+        assert_eq!(versions, 1);
+        again.lock().unwrap();
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    fn assert_schema(conn: &rusqlite::Connection) {
+        let mut names = Vec::new();
+        let mut stmt = conn
+            .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
+            .unwrap();
+        let rows = stmt.query_map([], |row| row.get::<_, String>(0)).unwrap();
+        for name in rows {
+            names.push(name.unwrap());
+        }
+        for required in [
+            "services",
+            "service_credentials",
+            "email_accounts",
+            "domains",
+            "ssl_certs",
+            "activity_log",
+            "cpanel_sync_cache",
+            "app_settings",
+        ] {
+            assert!(names.iter().any(|name| name == required), "{required}");
+        }
+        assert!(!names.iter().any(|name| name == "workspace_members"));
+        assert!(!names.iter().any(|name| name == "oauth_credentials"));
+
+        conn.execute(
+            "INSERT INTO services (id, service_type, display_name, provider, provider_type, auth_scheme)
+             VALUES ('s1', 'web_hosting', 'Host', 'Namecheap', 'cpanel', 'api_token')",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO email_accounts (id, service_id, email_address, password)
+             VALUES ('e1', 's1', 'a@example.com', 'local-secret')",
+            [],
+        )
+        .unwrap();
+        let status: String = conn
+            .query_row(
+                "SELECT sync_status FROM email_accounts WHERE id = 'e1'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(status, "local_only");
+
+        let actor_email: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM pragma_table_info('activity_log') WHERE name = 'actor_email'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(actor_email, 0);
     }
 }

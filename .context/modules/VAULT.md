@@ -37,5 +37,5 @@ Mã hóa và lifecycle file `.hvault`: create, open, lock, multi-profile metadat
 - Argon2id production: 64 MiB, iterations 3, parallelism 1, salt 32 byte. Lệnh IPC chỉ dùng production. KDF yếu nằm sau `#[cfg(test)]`.
 - Lock và `Drop` gọi `zeroize()` trên derived key rồi xoá session file.
 - `profiles.json` không có field mật khẩu.
-- IPC create/open/lock nằm ở slice command kế tiếp.
+- Migration `001` chạy khi create và open. Không có `workspace_members` hay `oauth_credentials`. `email_accounts.sync_status` mặc định `local_only`.
 - Idle auto-lock: chưa làm — tension `idle_lock_deferred`.
