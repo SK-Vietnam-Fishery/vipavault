@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 
-import type { AppSettings, Profile, VaultClient } from "./api/types";
+import type { AppSettings, Dashboard, Profile, VaultClient } from "./api/types";
+import { DashboardView } from "./Dashboard";
 
 type Phase = "loading" | "form" | "open";
 
@@ -12,6 +13,7 @@ export function App({ client }: { client: VaultClient }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [openName, setOpenName] = useState("");
+  const [dashboard, setDashboard] = useState<Dashboard | null>(null);
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [emailDraft, setEmailDraft] = useState("");
   const [editingEmail, setEditingEmail] = useState(false);
@@ -64,6 +66,7 @@ export function App({ client }: { client: VaultClient }) {
           : await client.openVault(selectedId, password);
       setPassword("");
       setOpenName(profile.display_name);
+      setDashboard(await client.dashboardSummary());
       setPhase("open");
     } catch (caught) {
       setError(messageFor(caught));
@@ -73,11 +76,12 @@ export function App({ client }: { client: VaultClient }) {
   async function onLock() {
     await client.lockVault();
     setOpenName("");
+    setDashboard(null);
     setPhase("form");
   }
 
   return (
-    <main className="app-shell">
+    <main className={phase === "open" ? "app-shell app-shell-open" : "app-shell"}>
       <section className="card" aria-labelledby="app-title">
         <h1 id="app-title">VipaVault</h1>
         {phase === "loading" ? <p className="muted">Đang đọc vault…</p> : null}
@@ -88,7 +92,6 @@ export function App({ client }: { client: VaultClient }) {
               <span data-testid="operator-label">{settings?.operator_label}</span>
               <span data-testid="role-badge">{roleText(settings)}</span>
             </p>
-            <p>Vault đã mở.</p>
             <button type="button" className="secondary" onClick={onLock}>
               Khoá
             </button>
@@ -163,6 +166,7 @@ export function App({ client }: { client: VaultClient }) {
           </form>
         ) : null}
       </section>
+      {phase === "open" && dashboard ? <DashboardView data={dashboard} /> : null}
     </main>
   );
 }

@@ -28,4 +28,5 @@ React + TypeScript + Vite UI; admin vs viewer presentation.
 ## [manual] Behavior chưa implement
 
 - Unlock/create (0.1.1): tên vault + mật khẩu chính. Dòng email ở 0.3.0.
+- Dashboard (0.4.0): thẻ chi phí, cảnh báo Đỏ/Vàng/Xanh, nhà cung cấp. Khối mail và đĩa chỉ khi DTO không null. Không nút đồng bộ.
 - Nested credential tree — 0.5.0+.
