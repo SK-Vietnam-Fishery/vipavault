@@ -36,6 +36,7 @@ Route `provider_type` + `auth_scheme` tới đúng client và credential table.
 
 ## [manual] Behavior chưa implement
 
+- `routing::route` maps provider_type + auth_scheme. V1 skip for OAuth and unknown. No HTTP client yet.
 - cPanel UAPI client (Email add/reset/list/delete) — 0.7.0+.
 - DirectAdmin client — 0.7.0.
 - OAuth clients — Phase 2.
