@@ -34,8 +34,21 @@ pub fn list_profiles(state: State<'_, AppState>) -> Result<Vec<Profile>, ApiErro
 pub fn create_vault(
     state: State<'_, AppState>,
     display_name: String,
+    password: String,
+) -> Result<Profile, ApiError> {
+    create_vault_in(&state, display_name, password)
+}
+
+pub(crate) fn create_vault_in(
+    state: &AppState,
+    display_name: String,
     mut password: String,
 ) -> Result<Profile, ApiError> {
+    let settings = settings::load(&state.settings_path);
+    if let Err(error) = settings::ensure_write(settings.machine_role) {
+        password.zeroize();
+        return Err(error);
+    }
     match state.session.lock() {
         Ok(mut session) => session.create(display_name, password),
         Err(_) => {
@@ -92,5 +105,20 @@ mod tests {
     #[test]
     fn app_status_returns_app_info() {
         assert_eq!(app_status(), app_info());
+    }
+
+    #[test]
+    fn viewer_cannot_create_a_vault() {
+        let dir = std::env::temp_dir().join(format!("vipavault-role-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join("app_settings.json"),
+            r#"{"machine_role":"viewer","sync_enabled":false}"#,
+        )
+        .unwrap();
+        let state = AppState::new(&dir);
+        let error = create_vault_in(&state, "Vipa".into(), "secret".into()).unwrap_err();
+        assert_eq!(error.code, "viewer_readonly");
+        assert!(!format!("{error:?}").contains("secret"));
     }
 }
