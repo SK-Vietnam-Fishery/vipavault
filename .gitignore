@@ -85,3 +85,6 @@ Thumbs.db
 # Secret
 .env
 LOCAL_CONTEXT_GEN.md
+
+# design
+design/Logo
