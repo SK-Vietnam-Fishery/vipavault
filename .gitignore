@@ -88,3 +88,7 @@ LOCAL_CONTEXT_GEN.md
 
 # design
 design/Logo
+
+# API research dumps (HAR may contain live session cookies)
+*.har
+docs/ideations/API/
